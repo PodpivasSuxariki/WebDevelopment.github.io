@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Практическое задание</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        ol.multilevel {
+            counter-reset: my-counter;
+            list-style: none;
+        }
+        
+        ol.multilevel li::before {
+            content: counters(my-counter, ".") ". ";
+            counter-increment: my-counter;
+            font-weight: bold;
+        }
+
+        ul.custom-bullet {
+            list-style: none;
+        }
+        
+        ul.custom-bullet li::before {
+            content: "\1F525"; 
+            margin-right: 8px;
+        }
+
+        input[type="number"] {
+            font: inherit;
+            padding: 6px 8px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            background-color: #fff;
+        }
+        
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav id="main-menu"></nav>
+    <script src="menu.js"></script>
+
+    <h1>Практическое задание</h1>
+
+    <h2>Состав персонального компьютера</h2>
+
+    <h3>Многоуровневый нумерованный список:</h3>
+    <ol class="multilevel">
+        <li>Системный блок
+            <ol class="multilevel">
+                <li>Материнская плата</li>
+                <li>Центральный процессор (CPU)</li>
+                <li>Видеокарта (GPU)</li>
+            </ol>
+        </li>
+        <li>Периферийные устройства
+            <ol class="multilevel">
+                <li>Устройства ввода
+                    <ol class="multilevel">
+                        <li>Клавиатура</li>
+                        <li>Мышь</li>
+                    </ol>
+                </li>
+                <li>Устройства вывода
+                    <ol class="multilevel">
+                        <li>Монитор</li>
+                    </ol>
+                </li>
+            </ol>
+        </li>
+    </ol>
+
+    <h3>Маркированный список:</h3>
+    <ul class="custom-bullet">
+        <li>Оперативная память (RAM)</li>
+        <li>Жесткий диск (HDD / SSD)</li>
+        <li>Блок питания</li>
+    </ul>
+
+    <hr>
+
+    <h2>Проверка простого числа</h2>
+    
+    <form onsubmit="return false;">
+        <label for="numInput">Введите число:</label>
+        <input type="number" id="numInput">
+        <input type="button" id="checkBtn" value="Проверить">
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('checkBtn').addEventListener('click', function() {
+            const inputElement = document.getElementById('numInput');
+            const resultElement = document.getElementById('result');
+            const number = parseInt(inputElement.value, 10);
+
+            if (isNaN(number) || number <= 0) {
+                resultElement.innerHTML = "Пожалуйста, введите положительное целое число (больше нуля).";
+                return; 
+            }
+
+            if (number === 1) {
+                resultElement.innerHTML = "Число 1 не является ни простым, ни составным.";
+                return;
+            }
+
+            let divisors = [];  
+            for (let i = 1; i <= number; i++) {
+                if (number % i === 0) {
+                    divisors.push(i); 
+                }
+            }
+
+            if (divisors.length === 2) {
+                resultElement.innerHTML = `Число <b>${number}</b> является простым!`;
+            } else {
+                resultElement.innerHTML = `Число <b>${number}</b> не является простым.<br>Его делители: ${divisors.join(", ")}`;
+            }
+        });
+    </script>
+</body>
+</html>

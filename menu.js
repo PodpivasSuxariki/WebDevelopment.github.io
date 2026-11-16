@@ -15,6 +15,7 @@ function renderMenu() {
         <button onclick="window.location.href='map.html'">Карта</button>
 		<button onclick="window.location.href='image.html'">Карточки</button>
 		<button onclick="window.location.href='Cube.html'">Задание 09.11</button>
+		<button onclick="window.location.href='Page3.html'">Задание 16.11</button>
     `;
 
     const menuContainer = document.getElementById('main-menu');
