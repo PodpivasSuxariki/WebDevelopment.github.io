@@ -44,15 +44,6 @@
         .yellow.active { background: #ffd000; }
         .green.active { background: #22cc44; }
 
-        @keyframes blink {
-            50% { background: #444; }
-        }
-
-        .green.blink {
-            background: #22cc44;
-            animation: blink 0.7s step-end infinite;
-        }
-
         .controls {
             display: flex;
             gap: 12px;
@@ -97,9 +88,11 @@
         const TOTAL_SEC = 15;
         const YELLOW_AT = 3;
         const BLINK_AT = 6;
+        const BLINK_SPEED = 350;
 
         let isAuto = false;
         let timer = null;
+        let blinkTimer = null;
         let step = 0;
         let color = 'red';
         let sec = TOTAL_SEC;
@@ -107,10 +100,21 @@
         function setLights(r, y, g, blink = false, text = '', textColor = '') {
             red.classList.toggle('active', r);
             yellow.classList.toggle('active', y);
-            green.classList.toggle('active', g);
-            green.classList.toggle('blink', blink);
             yellow.textContent = text;
             yellow.style.color = textColor;
+
+            if (blink) {
+                if (!blinkTimer) {
+                    green.classList.add('active');
+                    blinkTimer = setInterval(() => {
+                        green.classList.toggle('active');
+                    }, BLINK_SPEED);
+                }
+            } else {
+                clearInterval(blinkTimer);
+                blinkTimer = null;
+                green.classList.toggle('active', g);
+            }
         }
 
         function renderManual() {
