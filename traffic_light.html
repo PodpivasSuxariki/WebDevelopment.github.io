@@ -97,6 +97,19 @@
         let color = 'red';
         let sec = TOTAL_SEC;
 
+        function startBlink() {
+            if (blinkTimer) return;
+            green.classList.add('active');
+            blinkTimer = setInterval(() => {
+                green.classList.toggle('active');
+            }, BLINK_SPEED);
+        }
+
+        function stopBlink() {
+            clearInterval(blinkTimer);
+            blinkTimer = null;
+        }
+
         function setLights(r, y, g, blink = false, text = '', textColor = '') {
             red.classList.toggle('active', r);
             yellow.classList.toggle('active', y);
@@ -104,15 +117,9 @@
             yellow.style.color = textColor;
 
             if (blink) {
-                if (!blinkTimer) {
-                    green.classList.add('active');
-                    blinkTimer = setInterval(() => {
-                        green.classList.toggle('active');
-                    }, BLINK_SPEED);
-                }
+                startBlink();
             } else {
-                clearInterval(blinkTimer);
-                blinkTimer = null;
+                stopBlink();
                 green.classList.toggle('active', g);
             }
         }
