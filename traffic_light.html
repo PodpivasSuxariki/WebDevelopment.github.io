@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Светофор</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .traffic-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .traffic-light {
+            width: 100px;
+            background: #222;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .light {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #444;
+            border: 2px solid #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            user-select: none;
+        }
+
+        .red.active { background: #ff2b2b; }
+        .yellow.active { background: #ffd000; }
+        .green.active { background: #22cc44; }
+
+        @keyframes blink {
+            50% { background: #444; }
+        }
+
+        .green.blink {
+            background: #22cc44;
+            animation: blink 0.7s step-end infinite;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        input[type="button"]:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="main-menu"></nav>
+    <script src="menu.js"></script>
+
+    <h1>Светофор</h1>
+
+    <div class="traffic-container">
+        <div class="traffic-light">
+            <div id="light-red" class="light red"></div>
+            <div id="light-yellow" class="light yellow"></div>
+            <div id="light-green" class="light green"></div>
+        </div>
+
+        <div>Режим: <strong id="modeText">Ручной</strong></div>
+
+        <div class="controls">
+            <input type="button" id="nextColorBtn" value="Переключить сигнал">
+            <input type="button" id="toggleModeBtn" value="Включить авторежим">
+        </div>
+    </div>
+
+    <script>
+        const red = document.getElementById('light-red');
+        const yellow = document.getElementById('light-yellow');
+        const green = document.getElementById('light-green');
+        const nextBtn = document.getElementById('nextColorBtn');
+        const toggleBtn = document.getElementById('toggleModeBtn');
+        const modeText = document.getElementById('modeText');
+
+        const TOTAL_SEC = 15;
+        const YELLOW_AT = 3;
+        const BLINK_AT = 6;
+
+        let isAuto = false;
+        let timer = null;
+        let step = 0;
+        let color = 'red';
+        let sec = TOTAL_SEC;
+
+        function setLights(r, y, g, blink = false, text = '', textColor = '') {
+            red.classList.toggle('active', r);
+            yellow.classList.toggle('active', y);
+            green.classList.toggle('active', g);
+            green.classList.toggle('blink', blink);
+            yellow.textContent = text;
+            yellow.style.color = textColor;
+        }
+
+        function renderManual() {
+            if (step === 0) setLights(true, false, false);
+            if (step === 1) setLights(true, true, false);
+            if (step === 2) setLights(false, false, true);
+            if (step === 3) setLights(false, true, false);
+        }
+
+        function renderAuto() {
+            if (color === 'red') {
+                if (sec > YELLOW_AT) setLights(true, false, false, false, sec, '#ff2b2b');
+                else setLights(true, true, false);
+            } else {
+                if (sec > BLINK_AT) setLights(false, false, true, false, sec, '#22cc44');
+                else if (sec > YELLOW_AT) setLights(false, false, false, true, sec, '#22cc44');
+                else setLights(false, true, false);
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (isAuto) return;
+            step = (step + 1) % 4;
+            renderManual();
+        });
+
+        toggleBtn.addEventListener('click', () => {
+            isAuto = !isAuto;
+            nextBtn.disabled = isAuto;
+            modeText.textContent = isAuto ? 'Автоматический' : 'Ручной';
+            toggleBtn.value = isAuto ? 'Перейти в ручной режим' : 'Включить авторежим';
+
+            if (isAuto) {
+                color = 'red';
+                sec = TOTAL_SEC;
+                renderAuto();
+                timer = setInterval(() => {
+                    sec--;
+                    if (sec <= 0) {
+                        color = color === 'red' ? 'green' : 'red';
+                        sec = TOTAL_SEC;
+                    }
+                    renderAuto();
+                }, 1000);
+            } else {
+                clearInterval(timer);
+                step = color === 'red' ? 0 : 2;
+                renderManual();
+            }
+        });
+
+        renderManual();
+    </script>
+
+</body>
+</html>
