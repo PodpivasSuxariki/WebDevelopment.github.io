@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="main-menu"></nav>
+    <script src="menu.js"></script>
+
+    <h2>Заказ</h2>
+
+    <form>
+        <p>Покупатель:<br>
+            <input type="text" id="name">
+        </p>
+
+        <p>Дата:<br>
+            <input type="date" id="date">
+        </p>
+
+        <p>Товар:<br>
+            <input type="text" id="tovar">
+        </p>
+
+        <p>Цена:<br>
+            <input type="number" id="cena">
+        </p>
+
+        <p>Количество:<br>
+            <input type="number" id="kol">
+        </p>
+
+        <button type="button" onclick="add()">Добавить</button>
+        <button type="button" onclick="end()">Завершить</button>
+    </form>
+
+    <br>
+
+	<table border="1" cellspacing="0" cellpadding="5" style="width: auto; table-layout: auto;">
+		<thead>
+			<tr>
+				<th>Покупатель</th>
+				<th>Дата</th>
+				<th>Товар</th>
+				<th>Цена</th>
+				<th>Количество</th>
+				<th>Сумма</th>
+			</tr>
+		</thead>
+	<tbody id="tab">
+    </tbody>
+	</table>
+
+    <h3 id="res"></h3>
+
+    <script>
+        var itogo = 0;
+
+        function add() {
+            var name = document.getElementById("name").value;
+            var date = document.getElementById("date").value;
+            var tovar = document.getElementById("tovar").value;
+            var cena = Number(document.getElementById("cena").value);
+            var kol = Number(document.getElementById("kol").value);
+
+            if (name == "" || date == "" || tovar == "" || cena <= 0 || kol <= 0) {
+                alert("Заполните все поля");
+                return;
+            }
+
+            var sum = cena * kol;
+            itogo = itogo + sum;
+
+            var tab = document.getElementById("tab");
+            tab.innerHTML +=
+                "<tr>" +
+                "<td height='30'>" + name + "</td>" +
+                "<td>" + date + "</td>" +
+                "<td>" + tovar + "</td>" +
+                "<td>" + cena + "</td>" +
+                "<td>" + kol + "</td>" +
+                "<td>" + sum + "</td>" +
+                "</tr>";
+
+            document.getElementById("tovar").value = "";
+            document.getElementById("cena").value = "";
+            document.getElementById("kol").value = "";
+        }
+
+        function end() {
+            document.getElementById("res").innerHTML = "Общая стоимость заказа: " + itogo;
+        }
+    </script>
+
+</body>
+</html>
