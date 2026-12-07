@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест: Информатика и информация</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav id="main-menu"></nav>
+<script src="menu.js"></script>
+
+<h1>Тест «Информатика и информация»</h1>
+
+<form id="quiz">
+
+    <h3>1. Как называется наименьшая единица измерения информации?</h3>
+    <input type="text" id="q1" autocomplete="off">
+
+    <h3>2. Сколько бит в одном байте?</h3>
+    <input type="text" id="q2" autocomplete="off">
+
+    <h3>3. Какая система счисления используется для представления информации в компьютере?</h3>
+    <input type="radio" name="q3" value="a"> Десятичная<br>
+    <input type="radio" name="q3" value="b"> Двоичная<br>
+    <input type="radio" name="q3" value="c"> Римская<br>
+    <input type="radio" name="q3" value="d"> Троичная<br>
+
+    <h3>4. Какое устройство относится к устройствам вывода информации?</h3>
+    <input type="radio" name="q4" value="a"> Клавиатура<br>
+    <input type="radio" name="q4" value="b"> Мышь<br>
+    <input type="radio" name="q4" value="c"> Монитор<br>
+    <input type="radio" name="q4" value="d"> Сканер<br>
+
+    <h3>5. Выберите свойства информации (можно несколько):</h3>
+    <input type="checkbox" name="q5" value="a"> Достоверность<br>
+    <input type="checkbox" name="q5" value="b"> Актуальность<br>
+    <input type="checkbox" name="q5" value="c"> Полнота<br>
+    <input type="checkbox" name="q5" value="d"> Громкость<br>
+    <input type="checkbox" name="q5" value="e"> Вес<br>
+
+    <h3>6. Выберите единицы измерения количества информации (можно несколько):</h3>
+    <input type="checkbox" name="q6" value="a"> Бит<br>
+    <input type="checkbox" name="q6" value="b"> Байт<br>
+    <input type="checkbox" name="q6" value="c"> Килобайт<br>
+    <input type="checkbox" name="q6" value="d"> Герц<br>
+    <input type="checkbox" name="q6" value="e"> Ампер<br>
+
+    <h3>7. Выберите информационные процессы (можно несколько):</h3>
+    <input type="checkbox" name="q7" value="a"> Хранение информации<br>
+    <input type="checkbox" name="q7" value="b"> Передача информации<br>
+    <input type="checkbox" name="q7" value="c"> Обработка информации<br>
+    <input type="checkbox" name="q7" value="d"> Охлаждение процессора<br>
+
+    <br>
+    <input type="submit" value="Завершить тест">
+    <input type="reset" value="Сбросить ответы">
+</form>
+
+<div id="result" hidden>
+    <hr>
+    <h2>Результат</h2>
+    <p><strong>Правильных ответов:</strong> <span id="score"></span></p>
+    <p><strong>Оценка:</strong> <span id="grade"></span></p>
+    <ul id="details"></ul>
+</div>
+
+<script>
+    const textAnswers = {
+        q1: ['бит', 'bit'],
+        q2: ['8', 'восемь']
+    };
+    const radioAnswers = { q3: 'b', q4: 'c' };
+    const checkAnswers = {
+        q5: ['a', 'b', 'c'],
+        q6: ['a', 'b', 'c'],
+        q7: ['a', 'b', 'c']
+    };
+
+    const form = document.getElementById('quiz');
+    const result = document.getElementById('result');
+
+    function checkText(id) {
+        const value = document.getElementById(id).value.trim().toLowerCase();
+        return textAnswers[id].includes(value);
+    }
+
+    function checkRadio(name) {
+        const chosen = document.querySelector('input[name="' + name + '"]:checked');
+        return chosen !== null && chosen.value === radioAnswers[name];
+    }
+
+    function checkCheckbox(name) {
+        const chosen = Array.from(
+            document.querySelectorAll('input[name="' + name + '"]:checked')
+        ).map(item => item.value).sort();
+        const right = checkAnswers[name].slice().sort();
+        return chosen.length === right.length && chosen.every((v, i) => v === right[i]);
+    }
+
+    function getGrade(percent) {
+        if (percent >= 90) return 5;
+        if (percent >= 75) return 4;
+        if (percent >= 50) return 3;
+        return 2;
+    }
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const checks = [
+            checkText('q1'), checkText('q2'),
+            checkRadio('q3'), checkRadio('q4'),
+            checkCheckbox('q5'), checkCheckbox('q6'), checkCheckbox('q7')
+        ];
+
+        const score = checks.filter(Boolean).length;
+        const percent = score / checks.length * 100;
+
+        document.getElementById('score').textContent = score + ' из ' + checks.length;
+        document.getElementById('grade').textContent = getGrade(percent);
+
+        const details = document.getElementById('details');
+        details.innerHTML = '';
+        checks.forEach(function (ok, i) {
+            const li = document.createElement('li');
+            li.textContent = 'Вопрос ' + (i + 1) + ': ' + (ok ? 'верно' : 'неверно');
+            details.appendChild(li);
+        });
+
+        result.hidden = false;
+        result.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    form.addEventListener('reset', function () {
+        result.hidden = true;
+    });
+</script>
+
+</body>
+</html>

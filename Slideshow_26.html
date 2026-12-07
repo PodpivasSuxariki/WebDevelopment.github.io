@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Слайд-шоу S.T.A.L.K.E.R.</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #slideshow {
+            width: 800px;
+            max-width: 100%;
+            height: 450px;
+            margin: 20px 0 10px;
+            background: #111;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #slide {
+            max-width: 100%;
+            max-height: 100%;
+            margin: 0;
+            border-radius: 0;
+            box-shadow: none;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        #slide.hidden {
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav id="main-menu"></nav>
+<script src="menu.js"></script>
+
+<h1>Слайд-шоу «S.T.A.L.K.E.R.»</h1>
+
+<div id="slideshow">
+    <img id="slide" src="Media/slide1.webp" alt="Слайд 1">
+</div>
+
+<script>
+    const slides = [
+        'Media/slide1.webp',
+        'Media/slide2.webp',
+        'Media/slide3.webp',
+        'Media/slide4.webp',
+        'Media/slide5.webp',
+        'Media/slide6.webp',
+        'Media/slide7.webp',
+        'Media/slide8.webp',
+        'Media/slide9.webp',
+        'Media/slide10.webp',
+        'Media/slide11.webp',
+        'Media/slide12.webp',
+        'Media/slide13.webp'
+    ];
+
+    const INTERVAL = 2000;
+
+    const slide = document.getElementById('slide');
+    let current = 0;
+
+    slides.forEach(function (src) {
+        new Image().src = src;
+    });
+
+    function next() {
+        slide.classList.add('hidden');
+        setTimeout(function () {
+            current = (current + 1) % slides.length;
+            slide.src = slides[current];
+            slide.alt = 'Слайд ' + (current + 1);
+            slide.classList.remove('hidden');
+        }, 400);
+    }
+
+    setInterval(next, INTERVAL);
+</script>
+
+</body>
+</html>

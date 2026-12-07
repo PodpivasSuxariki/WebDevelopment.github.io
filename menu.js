@@ -18,6 +18,8 @@ function renderMenu() {
 		<button onclick="window.location.href='Page3.html'">Задание 16.11</button>
 		<button onclick="window.location.href='traffic_light.html'">Светофор</button>
 		<button onclick="window.location.href='Zakaz.html'">Форма "Заказ"</button>
+		<button onclick="window.location.href='Test_25.html'">Билет №25 Тест</button>
+		<button onclick="window.location.href='Slideshow_26.html'">Билет №26 Слайд-шоу</button>
     `;
 
     const menuContainer = document.getElementById('main-menu');
