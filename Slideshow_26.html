@@ -6,12 +6,13 @@
     <link rel="stylesheet" href="style.css">
     <style>
         #slideshow {
+            position: relative;
             width: 800px;
             max-width: 100%;
             height: 450px;
-            margin: 20px 0 10px;
+            margin: 20px 0 0;
             background: #111;
-            border-radius: 8px;
+            border-radius: 8px 8px 0 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -31,6 +32,40 @@
         #slide.hidden {
             opacity: 0;
         }
+
+        #start {
+            position: absolute;
+            padding: 14px 28px;
+            font: bold 18px Arial, sans-serif;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.75);
+            border: 2px solid #fff;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #start:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        #subtitle {
+            box-sizing: border-box;
+            width: 800px;
+            max-width: 100%;
+            min-height: 150px;
+            margin: 0 0 20px;
+            padding: 12px 20px;
+            background: #111;
+            color: #fff;
+            font-size: 18px;
+            line-height: 1.4;
+            text-align: center;
+            border-radius: 0 0 8px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     </style>
 </head>
 
@@ -43,45 +78,176 @@
 
 <div id="slideshow">
     <img id="slide" src="Media/slide1.webp" alt="Слайд 1">
+    <button id="start">▶ Начать</button>
 </div>
+
+<p id="subtitle"></p>
 
 <script>
     const slides = [
-        'Media/slide1.webp',
-        'Media/slide2.webp',
-        'Media/slide3.webp',
-        'Media/slide4.webp',
-        'Media/slide5.webp',
-        'Media/slide6.webp',
-        'Media/slide7.webp',
-        'Media/slide8.webp',
-        'Media/slide9.webp',
-        'Media/slide10.webp',
-        'Media/slide11.webp',
-        'Media/slide12.webp',
-        'Media/slide13.webp'
+        { src: 'Media/slide1.webp', audio: null, text: '' },
+        {
+            src: 'Media/slide2.webp',
+            audio: 'Media/slide2.ogg',
+            text: 'В ночь на 26 апреля 1986 года реактор четвёртого энергоблока Чернобыльской АЭС разрушился в результате мощного теплового взрыва. Подхваченная ветром радиоактивная пыль частично выпала на территории СССР, оставила очаги излучения в Европе и даже достигла берегов Америки.'
+        },
+        {
+            src: 'Media/slide3.webp',
+            audio: 'Media/slide3.ogg',
+            text: 'Последствия аварии оказались настолько серьёзными, что правительство Советского Союза было вынуждено провести срочную эвакуацию близлежащих населённых пунктов.'
+        },
+        {
+            src: 'Media/slide4.webp',
+            audio: 'Media/slide4.ogg',
+            text: 'Заражённые территории в радиусе тридцати километров от станции превратились в строго охраняемую Зону полного отчуждения.'
+        },
+        {
+            src: 'Media/slide5.webp',
+            audio: 'Media/slide5.ogg',
+            text: 'После возведения железобетонного саркофага над разрушенным энергоблоком эксплуатация ЧАЭС возобновилась. Доступность мощного источника энергии и отсутствие населения позволили создать на закрытой территории комплекс секретных лабораторий.'
+        },
+        {
+            src: 'Media/slide6.webp',
+            audio: 'Media/slide6.ogg',
+            text: '10 июня 2006 года Зона внезапно осветилась нестерпимым светом. На несколько мгновений наступила полная тишина, и было видно, как в небе испаряются облака. Потом пришёл страшный грохот, содрогнулась земля. Большинство военнослужащих, охранявших периметр, мгновенно погибли.'
+        },
+        {
+            src: 'Media/slide7.webp',
+            audio: 'Media/slide7.ogg',
+            text: '2007 год. Учёные до сих пор не могут дать внятных объяснений случившемуся. Экспедиции неизменно заканчиваются трагедией, а редкие уцелевшие рассказывают о животных-мутантах, обладающих поразительными способностями.'
+        },
+        {
+            src: 'Media/slide8.webp',
+            audio: 'Media/slide8.ogg',
+            text: '2009 год. На территории Зоны отчуждения по разным оценкам присутствуют от одной до трёх сотен неучтённых лиц. Эти люди называют себя сталкерами и занимаются в основном поиском так называемых артефактов - аномальных образований, за которые можно выручить солидные деньги.'
+        },
+        {
+            src: 'Media/slide9.webp',
+            audio: 'Media/slide9.ogg',
+            text: '2010 год. Несмотря на расположенные по периметру кордоны, сталкерство приобретает всё больший размах. Но исследованы только окраины Зоны: попытки проникнуть к её центру заканчиваются неудачей.'
+        },
+        {
+            src: 'Media/slide10.webp',
+            audio: 'Media/slide10.ogg',
+            text: 'В 2012 году сталкер по прозвищу Стрелок разгадал загадку Выжигателя Мозгов - мощного излучателя, способного разрушить разум человека, - и отключил его. После этого сталкеры массово ринулись к центру Зоны: одни искали легендарный Клондайк артефактов, другие - не менее легендарный Исполнитель Желаний.'
+        },
+        {
+            src: 'Media/slide11.webp',
+            audio: 'Media/slide11.ogg',
+            text: 'В изменившихся условиях Совет национальной безопасности и обороны Украины принял решение о немедленном проведении спецоперации «Фарватер». Ориентируясь по заранее составленным картам аномальных полей, десятки военных вертолётов с десантом на борту взяли курс на ЧАЭС. Несмотря на тщательную подготовку, операция завершилась провалом: ни одна из машин на базу не вернулась.'
+        },
+        {
+            src: 'Media/slide12.webp',
+            audio: 'Media/slide12.ogg',
+            text: 'Для выяснения причин провала операции в Зону направлен сотрудник СБУ, майор Дегтярёв, в прошлом - опытный сталкер.'
+        },
+        {
+            src: 'Media/slide13.webp',
+            audio: 'Media/slide13.ogg',
+            text: 'С двухнедельным запасом провизии, автоматом и рацией для связи с Центром он начинает свой путь вглубь Зоны.'
+        }
     ];
 
-    const INTERVAL = 2000;
+        const INTERVAL = 2000;
+    const MUSIC_LOUD = 0.4;
+    const MUSIC_QUIET = 0.1;
 
     const slide = document.getElementById('slide');
-    let current = 0;
+    const subtitle = document.getElementById('subtitle');
+    const startButton = document.getElementById('start');
 
-    slides.forEach(function (src) {
-        new Image().src = src;
+    const audios = slides.map(function (item) {
+        if (!item.audio) return null;
+        const audio = new Audio(item.audio);
+        audio.preload = 'auto';
+        return audio;
     });
 
-    function next() {
+    slides.forEach(function (item) {
+        new Image().src = item.src;
+    });
+
+    const music = new Audio('Media/intro.mp3');
+    music.loop = true;
+    music.volume = MUSIC_LOUD;
+
+    let current = 0;
+    let timer = null;
+    let fadeTimer = null;
+
+    function fadeMusic(target, done) {
+        clearInterval(fadeTimer);
+        fadeTimer = setInterval(function () {
+            const diff = target - music.volume;
+            if (Math.abs(diff) < 0.01) {
+                music.volume = target;
+                clearInterval(fadeTimer);
+                if (done) done();
+            } else {
+                music.volume = Math.min(1, Math.max(0, music.volume + diff * 0.15));
+            }
+        }, 50);
+    }
+
+    function fallbackDelay(index) {
+        return Math.max(INTERVAL, slides[index].text.length * 60);
+    }
+
+    function goNext(index) {
+        if (index + 1 < slides.length) {
+            showSlide(index + 1);
+        } else {
+            startButton.textContent = '▶ Смотреть снова';
+            startButton.hidden = false;
+            fadeMusic(0, function () { music.pause(); });
+        }
+    }
+
+    function showSlide(index) {
+        current = index;
         slide.classList.add('hidden');
+
         setTimeout(function () {
-            current = (current + 1) % slides.length;
-            slide.src = slides[current];
-            slide.alt = 'Слайд ' + (current + 1);
+            slide.src = slides[index].src;
+            slide.alt = 'Слайд ' + (index + 1);
+            subtitle.textContent = slides[index].text;
             slide.classList.remove('hidden');
+
+            const audio = audios[index];
+
+            fadeMusic(audio ? MUSIC_QUIET : MUSIC_LOUD);
+
+            if (!audio) {
+                timer = setTimeout(function () { goNext(index); }, INTERVAL);
+                return;
+            }
+
+            audio.onended = function () { goNext(index); };
+            audio.onerror = function () {
+                timer = setTimeout(function () { goNext(index); }, fallbackDelay(index));
+            };
+
+            audio.currentTime = 0;
+            const promise = audio.play();
+            if (promise !== undefined) {
+                promise.catch(function () {
+                    timer = setTimeout(function () { goNext(index); }, fallbackDelay(index));
+                });
+            }
         }, 400);
     }
 
-    setInterval(next, INTERVAL);
+    startButton.addEventListener('click', function () {
+        startButton.hidden = true;
+        clearTimeout(timer);
+
+        clearInterval(fadeTimer);
+        music.currentTime = 0;
+        music.volume = MUSIC_LOUD;
+        music.play().catch(function () {});
+
+        showSlide(0);
+    });
 </script>
 
 </body>
